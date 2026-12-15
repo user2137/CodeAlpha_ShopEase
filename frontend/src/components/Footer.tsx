@@ -1,11 +1,12 @@
 import { Store } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="w-full px-4 py-12 sm:px-6 lg:px-10 xl:px-12">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Brand Summary */}
           <div className="md:col-span-2">
@@ -28,24 +29,24 @@ export function Footer() {
             <h3 className="font-display text-sm font-bold text-slate-900">Shop</h3>
             <ul className="mt-3 space-y-2 text-sm text-slate-500">
               <li>
-                <a href="#products" className="transition-colors hover:text-indigo-600">
+                <Link to="/shop" className="transition-colors hover:text-indigo-600">
                   All Products
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#products" className="transition-colors hover:text-indigo-600">
-                  Electronics
-                </a>
+                <Link to="/categories" className="transition-colors hover:text-indigo-600">
+                  Categories
+                </Link>
               </li>
               <li>
-                <a href="#products" className="transition-colors hover:text-indigo-600">
-                  Fashion
-                </a>
+                <Link to="/deals" className="transition-colors hover:text-indigo-600">
+                  Featured Deals
+                </Link>
               </li>
               <li>
-                <a href="#products" className="transition-colors hover:text-indigo-600">
-                  Home &amp; Living
-                </a>
+                <Link to="/orders" className="transition-colors hover:text-indigo-600">
+                  My Orders
+                </Link>
               </li>
             </ul>
           </div>
@@ -75,7 +76,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>&copy; {CURRENT_YEAR} ShopEase. All rights reserved.</p>
-          <p>Phase 1 — Frontend Foundation &amp; Responsive UI</p>
+          <p>Quality products, fast delivery &amp; secure checkout.</p>
         </div>
       </div>
     </footer>

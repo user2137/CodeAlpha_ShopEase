@@ -11,6 +11,8 @@ interface ProductGridProps {
   loading?: boolean;
   error?: string | null;
   onRetry?: () => void;
+  showFilters?: boolean;
+  heading?: string;
 }
 
 const CATEGORIES: ProductCategory[] = [
@@ -30,52 +32,56 @@ export function ProductGrid({
   loading = false,
   error = null,
   onRetry,
+  showFilters = true,
+  heading = 'Featured Products',
 }: ProductGridProps) {
   return (
     <section
       id="products"
-      className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      className="w-full px-4 py-10 sm:px-6 sm:py-16 lg:px-10 xl:px-12"
     >
       {/* Section Header & Category Filter Pills */}
-      <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-4 lg:mb-10 lg:flex-row lg:items-end lg:gap-6">
         <div>
           <span className="text-xs font-semibold tracking-wider text-indigo-600 uppercase">
             Curated Catalog
           </span>
           <h2 className="font-display mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-            Featured Products
+            {heading}
           </h2>
           <p className="mt-2 text-sm text-slate-500">
-            Explore our handpicked collection powered by ShopEase API &amp; Firestore.
+            Explore our handpicked collection across electronics, fashion, and modern living.
           </p>
         </div>
 
-        {/* Category Filter Buttons */}
-        <div
-          className="flex flex-wrap items-center gap-2"
-          role="tablist"
-          aria-label="Filter products by category"
-        >
-          {CATEGORIES.map((category) => {
-            const isActive = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => onCategoryChange(category)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                  isActive
-                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+        {/* Category Filter Buttons (always single row) */}
+        {showFilters && (
+          <div
+            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:gap-2 lg:shrink-0 lg:pb-0"
+            role="tablist"
+            aria-label="Filter products by category"
+          >
+            {CATEGORIES.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => onCategoryChange(category)}
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-all sm:px-4 sm:py-2 sm:text-sm ${
+                    isActive
+                      ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/25'
+                      : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {/* Loading, Error, Product Grid, or Empty State */}

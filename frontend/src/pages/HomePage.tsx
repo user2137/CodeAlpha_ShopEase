@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AuthModal } from '../components/AuthModal';
+import { useLocation } from 'react-router-dom';
 import { Footer } from '../components/Footer';
 import { Hero } from '../components/Hero';
 import { Navbar } from '../components/Navbar';
@@ -7,13 +7,23 @@ import { ProductGrid } from '../components/ProductGrid';
 import { fetchProducts } from '../services/api';
 import type { Product, ProductCategory } from '../types/product';
 
-export function HomePage() {
+interface HomePageProps {
+  onOpenAuth: () => void;
+}
+
+export function HomePage({ onOpenAuth }: HomePageProps) {
+  const { hash } = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (hash === '#products') {
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [hash]);
 
   const loadProducts = useCallback(
     async (signal?: AbortSignal) => {
@@ -66,7 +76,7 @@ export function HomePage() {
       <Navbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        onOpenAuth={() => setIsAuthModalOpen(true)}
+        onOpenAuth={onOpenAuth}
       />
       <main className="flex-1">
         <Hero />
@@ -82,10 +92,6 @@ export function HomePage() {
         />
       </main>
       <Footer />
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-      />
     </div>
   );
 }
