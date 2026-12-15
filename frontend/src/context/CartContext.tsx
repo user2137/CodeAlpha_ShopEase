@@ -8,6 +8,7 @@ import {
 } from 'react';
 import type { CartItem } from '../types/cart';
 import type { Product } from '../types/product';
+import { useAuth } from './useAuth';
 import {
   CartContext,
   FREE_SHIPPING_THRESHOLD,
@@ -50,10 +51,31 @@ function loadStoredCart(): CartItem[] {
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { user } = useAuth();
+  const prevUserUidRef = useRef<string | null>(null);
   const [items, setItems] = useState<CartItem[]>(loadStoredCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartAlert, setCartAlert] = useState<string | null>(null);
   const alertTimerRef = useRef<number | null>(null);
+
+  // Clear cart on logout so a previous user's cart is never visible on a shared device
+  useEffect(() => {
+    const prevUid = prevUserUidRef.current;
+    const currentUid = user?.uid ?? null;
+
+    if (prevUid !== null && currentUid === null) {
+      setItems([]);
+      setIsCartOpen(false);
+      setCartAlert(null);
+      try {
+        window.localStorage.removeItem(CART_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+    }
+
+    prevUserUidRef.current = currentUid;
+  }, [user]);
 
   const dismissCartAlert = useCallback(() => {
     setCartAlert(null);

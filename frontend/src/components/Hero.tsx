@@ -70,7 +70,7 @@ export function Hero() {
                   Free Shipping
                 </p>
                 <p className="truncate text-[8px] text-slate-300 sm:text-[11px] lg:text-sm">
-                  Over ₹999
+                  ₹999 or above
                 </p>
               </div>
             </div>

@@ -266,7 +266,7 @@ export function ProductDetailPage({ onOpenAuth }: ProductDetailPageProps) {
               <div className="grid grid-cols-1 gap-3 border-t border-slate-100 pt-5 text-xs text-slate-600 sm:grid-cols-3">
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-indigo-600" />
-                  <span>Free shipping over ₹999</span>
+                  <span>Free shipping on ₹999 or above</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-indigo-600" />

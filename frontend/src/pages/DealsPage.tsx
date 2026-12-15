@@ -76,7 +76,7 @@ export function DealsPage({ onOpenAuth }: DealsPageProps) {
           </h1>
           <p className="mt-2 max-w-xl text-sm text-slate-300 sm:text-base">
             Save on top-rated electronics, fashion, and everyday accessories
-            with free shipping on orders over ₹999.
+            with free shipping on orders of ₹999 or above.
           </p>
         </section>
 
